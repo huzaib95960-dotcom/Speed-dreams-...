@@ -1,0 +1,71 @@
+project:
+  name: Speed Dreams Android Port
+  upstream: https://forge.a-lec.org/speed-dreams/speed-dreams-code
+  status: investigation
+  ported: false
+
+engine:
+  language: C/C++
+  build_system: CMake
+  authoritative_version: unknown
+  upstream_commit: unknown
+
+target:
+  platform: Android
+  device_validation_target: Samsung Galaxy M15 5G (6 GB RAM)
+  android_ndk: unknown
+  abi: unknown
+  min_sdk: unknown
+  target_sdk: unknown
+
+rendering:
+  known_modules:
+    - OpenSceneGraph-based osggraph
+    - legacy PLIB-based ssggraph
+  android_gles_support: unknown
+  desktop_opengl_assumptions: requires_audit
+
+input:
+  known_dependency: SDL2
+  android_touch: unknown
+  lifecycle: unknown
+
+audio:
+  known_dependencies:
+    - OpenAL
+    - SDL2_mixer
+  android_audio_focus: unknown
+
+assets:
+  upstream_data_separate_from_engine: true
+  per_file_licence_audit: required
+  redistribution_approved: false
+
+dependencies:
+  known_or_seen_in_build_metadata:
+    - SDL2
+    - SDL2_mixer
+    - OpenAL
+    - ENet
+    - OpenSceneGraph
+    - PLIB
+    - zlib
+    - PNG
+    - JPEG
+  android_compatibility: unverified
+
+verification:
+  cmake_configure_android: not_run
+  ndk_build: not_run
+  apk_install: not_run
+  device_launch: not_run
+  gameplay: not_run
+  performance: not_run
+
+unknowns:
+  - authoritative upstream release and commit
+  - Android NDK dependency compatibility
+  - GLES renderer feasibility
+  - Android app lifecycle and touch integration
+  - asset-level licences and attribution
+  - actual performance and thermal stability on target device
